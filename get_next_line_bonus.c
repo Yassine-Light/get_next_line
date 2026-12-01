@@ -36,7 +36,7 @@ int	get_line(int fd, char **leftover)
 	ssize_t	bytes_read;
 	char	*buff;
 
-	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
+	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buff)
 		return (free(*leftover), *leftover = NULL, 0);
 	while (!ft_chr_line(*leftover))
