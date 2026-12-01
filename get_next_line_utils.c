@@ -65,22 +65,24 @@ char	*ft_strdup(char *str)
 	dup = malloc(sizeof(char) * (len + 1));
 	if (!dup)
 		return (NULL);
-	ft_strlcpy(dup, str, len);
+	ft_strlcpy(dup, str, len + 1);
 	return (dup);
 }
 
 char	*ft_strjoin(const char *s1, const char *s2)
 {
 	size_t	total_len;
+	size_t	len1;
 	char	*join;
 
 	if (!s1 || !s2)
 		return (NULL);
-	total_len = ft_strlen(s1) + ft_strlen(s2) + 1;
+	len1 = ft_strlen(s1);
+	total_len = len1 + ft_strlen(s2) + 1;
 	join = malloc(sizeof(char) * total_len);
 	if (!join)
 		return (NULL);
 	ft_strlcpy(join, s1, total_len);
-	ft_strlcpy(join + ft_strlen(s1), s2, total_len);
+	ft_strlcpy(join + len1, s2, total_len);
 	return (join);
 }
