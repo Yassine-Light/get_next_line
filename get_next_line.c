@@ -14,13 +14,13 @@
 
 int	handle_leftover(char **leftover, char *buff)
 {
-	char		*tmp;
+	char	*tmp;
 
 	if (!(*leftover))
 	{
 		*leftover = ft_strdup(buff);
 		if (!(*leftover))
-			return (free(*leftover), 0);
+			return (0);
 		return (1);
 	}
 	tmp = *leftover;
@@ -33,19 +33,23 @@ int	handle_leftover(char **leftover, char *buff)
 
 int	get_line(int fd, char **leftover)
 {
-	ssize_t		bytes_read;
-	char		*buff;
+	ssize_t	bytes_read;
+	char	*buff;
 
-	buff = malloc((size_t)(sizeof(char) * (BUFFER_SIZE + 1)));
+	buff = malloc(sizeof(char) * (BUFFER_SIZE + 1));
 	if (!buff)
-		return (0);
+		return (free(*leftover), *leftover = NULL, 0);
 	while (!ft_chr_line(*leftover))
 	{
 		bytes_read = read(fd, buff, BUFFER_SIZE);
 		if (bytes_read == 0)
 			break ;
 		if (bytes_read == -1)
-			return (free(*leftover), free(buff), 0);
+		{
+			free(*leftover);
+			*leftover = NULL;
+			return (free(buff), 0);
+		}
 		buff[bytes_read] = '\0';
 		if (!handle_leftover(leftover, buff))
 			return (free(buff), 0);
@@ -55,25 +59,25 @@ int	get_line(int fd, char **leftover)
 
 char	*build_line(char **leftover)
 {
-	char		*line;
-	char		*tmp;
-	size_t		i;
+	char	*line;
+	char	*tmp;
+	size_t	i;
 
 	i = 0;
 	while ((*leftover)[i] && (*leftover)[i] != '\n')
 		i++;
-	if ((*leftover)[i] && (*leftover)[i] == '\n')
+	if ((*leftover)[i] == '\n')
 		i++;
-	line = malloc((size_t)(sizeof(char) * (i + 1)));
+	line = malloc(sizeof(char) * (i + 1));
 	if (!line)
-		return (free(*leftover), NULL);
+		return (free(*leftover), *leftover = NULL, NULL);
 	ft_strlcpy(line, *leftover, i + 1);
 	tmp = *leftover;
 	*leftover = ft_strdup(tmp + i);
 	free(tmp);
 	if (!(*leftover))
 		return (free(line), NULL);
-	if (*leftover[0] == '\0')
+	if ((*leftover)[0] == '\0')
 	{
 		free(*leftover);
 		*leftover = NULL;
