@@ -89,7 +89,7 @@ char	*get_next_line(int fd)
 {
 	static char	*leftover[FD_LIMIT];
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || FD_LIMIT <= 0)
+	if (fd < 0 || BUFFER_SIZE <= 0 || FD_LIMIT <= 0 || fd >= FD_LIMIT)
 		return (NULL);
 	if (!get_line(fd, &leftover[fd]))
 		return (NULL);

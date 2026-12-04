@@ -15,12 +15,13 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
 
-# if BUFFER_SIZE < 0
+# if BUFFER_SIZE < 0 || BUFFER_SIZE >= PTRDIFF_MAX
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 0
 # endif
