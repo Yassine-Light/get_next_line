@@ -26,14 +26,6 @@
 #  define BUFFER_SIZE 0
 # endif
 
-# ifndef FD_LIMIT
-#  define FD_LIMIT 1048576
-# endif
-
-# if FD_LIMIT < 0
-#  undef FD_LIMIT
-#  define FD_LIMIT 0
-# endif
 
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *s);
