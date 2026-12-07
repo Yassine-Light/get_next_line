@@ -13,7 +13,6 @@
 #ifndef GET_NEXT_LINE_BONUS_H
 # define GET_NEXT_LINE_BONUS_H
 
-# include <limits.h>
 # include <stdlib.h>
 # include <unistd.h>
 
@@ -21,7 +20,7 @@
 #  define BUFFER_SIZE 42
 # endif
 
-# if BUFFER_SIZE < 0 || BUFFER_SIZE >= PTRDIFF_MAX
+# if BUFFER_SIZE < 0 
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 0
 # endif
