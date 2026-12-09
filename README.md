@@ -49,9 +49,6 @@ Bonus version:
 ```bash
 cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_utils_bonus.c main.c
 
-# With the limit macro
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 -D FD_LIMIT=1024 get_next_line_bonus.c get_next_line_utils_bonus.c main.c
-
 ```
 
 ### Usage example
@@ -113,8 +110,6 @@ The bonus version supports **several file descriptors at once** using **only one
 
 ### Use of AI
 
-
-Example format:
 
 - *README.md*: AI was used to generate the structure of this document; and the content was adapted.
 - *Theory*: AI was used to explain file descriptor theory and tables, why they were designed in that way.
