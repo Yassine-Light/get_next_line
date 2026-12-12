@@ -56,7 +56,6 @@ cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 get_next_line_bonus.c get_next_line_u
 ```c
 #include <fcntl.h>
 #include <stdio.h>
-#include <stdlib.h>
 #include "get_next_line.h"
 
 int main(void)
