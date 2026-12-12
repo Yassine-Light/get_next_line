@@ -6,7 +6,7 @@
 /*   By: ylaghrib <ylaghrib@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:57:37 by ylaghrib          #+#    #+#             */
-/*   Updated: 2026/11/28 16:16:33 by ylaghrib         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:42:20 by ylaghrib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,14 +31,10 @@ int	handle_leftover(char **leftover, char *buff)
 	return (1);
 }
 
-int	get_line(int fd, char **leftover)
+int	get_line(int fd, char **leftover, char *buff)
 {
 	ssize_t	bytes_read;
-	char	*buff;
 
-	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
-	if (!buff)
-		return (free(*leftover), *leftover = NULL, 0);
 	while (!ft_chr_line(*leftover))
 	{
 		bytes_read = read(fd, buff, BUFFER_SIZE);
@@ -48,19 +44,40 @@ int	get_line(int fd, char **leftover)
 		{
 			free(*leftover);
 			*leftover = NULL;
-			return (free(buff), 0);
+			free(buff);
+			return (0);
 		}
 		buff[bytes_read] = '\0';
 		if (!handle_leftover(leftover, buff))
-			return (free(buff), 0);
+		{
+			free(buff);
+			return (0);
+		}
 	}
-	return (free(buff), 1);
+	free(buff);
+	return (1);
+}
+
+int	trim_leftover(char **leftover, size_t i)
+{
+	char	*tmp;
+
+	tmp = *leftover;
+	*leftover = ft_strdup(tmp + i);
+	free(tmp);
+	if (!(*leftover))
+		return (0);
+	if ((*leftover)[0] == '\0')
+	{
+		free(*leftover);
+		*leftover = NULL;
+	}
+	return (1);
 }
 
 char	*build_line(char **leftover)
 {
 	char	*line;
-	char	*tmp;
 	size_t	i;
 
 	i = 0;
@@ -70,17 +87,16 @@ char	*build_line(char **leftover)
 		i++;
 	line = malloc(sizeof(char) * (i + 1));
 	if (!line)
-		return (free(*leftover), *leftover = NULL, NULL);
-	ft_strlcpy(line, *leftover, i + 1);
-	tmp = *leftover;
-	*leftover = ft_strdup(tmp + i);
-	free(tmp);
-	if (!(*leftover))
-		return (free(line), NULL);
-	if ((*leftover)[0] == '\0')
 	{
 		free(*leftover);
 		*leftover = NULL;
+		return (NULL);
+	}
+	ft_strlcpy(line, *leftover, i + 1);
+	if (!trim_leftover(leftover, i))
+	{
+		free(line);
+		return (NULL);
 	}
 	return (line);
 }
@@ -88,10 +104,18 @@ char	*build_line(char **leftover)
 char	*get_next_line(int fd)
 {
 	static char	*leftover;
+	char		*buff;
 
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
-	if (!get_line(fd, &leftover))
+	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
+	if (!buff)
+	{
+		free(leftover);
+		leftover = NULL;
+		return (NULL);
+	}
+	if (!get_line(fd, &leftover, buff))
 		return (NULL);
 	if (!leftover)
 		return (NULL);
