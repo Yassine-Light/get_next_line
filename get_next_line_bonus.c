@@ -6,7 +6,7 @@
 /*   By: ylaghrib <ylaghrib@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:57:37 by ylaghrib          #+#    #+#             */
-/*   Updated: 2026/12/12 10:31:00 by ylaghrib         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:50:22 by ylaghrib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,10 +103,10 @@ char	*build_line(char **leftover)
 
 char	*get_next_line(int fd)
 {
-	static char	*leftover[1048576];
+	static char	*leftover[FD_MAX];
 	char		*buff;
 
-	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= 1048576)
+	if (fd < 0 || BUFFER_SIZE <= 0 || fd >= FD_MAX)
 		return (NULL);
 	buff = malloc(sizeof(char) * ((size_t)BUFFER_SIZE + 1));
 	if (!buff)

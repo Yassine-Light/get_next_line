@@ -6,7 +6,7 @@
 /*   By: ylaghrib <ylaghrib@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/28 14:51:54 by ylaghrib          #+#    #+#             */
-/*   Updated: 2026/12/01 11:45:41 by ylaghrib         ###   ########.fr       */
+/*   Updated: 2026/12/12 10:50:04 by ylaghrib         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,9 @@
 #  define BUFFER_SIZE 42
 # endif
 
-# if BUFFER_SIZE < 0 
+# define FD_MAX 1048576
+
+# if BUFFER_SIZE < 0
 #  undef BUFFER_SIZE
 #  define BUFFER_SIZE 0
 # endif
